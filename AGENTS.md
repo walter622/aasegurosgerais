@@ -33,3 +33,4 @@ use the editor.
 - Keep approved campaign text in `src/content/lp.ts` and photography in `src/content/images.ts` so editorial updates stay independent of layout.
 - Use a shared validated schema for quotation input and an isolated POST server function for storage; quotation submissions are private and have no visitor read policies.
 - Define the campaign's visual roles and responsive component styles in `src/styles.css`; shared Button variants implement all quotation CTAs.
+- Keep the main video in its own section after the quotation hero and FAQ as the final content section immediately before the footer, so client review follows a clear reading order.
