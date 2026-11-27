@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application conventions
+- Keep approved campaign text in `src/content/lp.ts` and photography in `src/content/images.ts` so editorial updates stay independent of layout.
+- Use a shared validated schema for quotation input and an isolated POST server function for storage; quotation submissions are private and have no visitor read policies.
+- Define the campaign's visual roles and responsive component styles in `src/styles.css`; shared Button variants implement all quotation CTAs.
