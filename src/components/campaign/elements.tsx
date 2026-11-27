@@ -15,8 +15,9 @@ export function Section({ children, className = "", id }: { children: ReactNode;
   }, []);
   return <section ref={ref} id={id} className={`section ${className}`}><div className="page-width">{children}</div></section>;
 }
-export function Eyebrow({ children, number }: { children: ReactNode; number?: number }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{number ? <span>{String(number).padStart(2, "0")}</span> : children}</div>;
+// Small section labels were removed at the client's request; kept as a no-op so headings stay unchanged.
+export function Eyebrow(_props: { children?: ReactNode; number?: number }) {
+  return null;
 }
 export function CTA({ children, onClick, dark = false }: { children: ReactNode; onClick: () => void; dark?: boolean }) {
   return <Button variant={dark ? "sky" : "quote"} onClick={onClick}>{children}<ArrowUpRight aria-hidden="true" /></Button>;

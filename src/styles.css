@@ -20,6 +20,7 @@
   --background: oklch(1 0 0); --foreground: oklch(0.2843446 0.0330002 252.49737);
   --primary: oklch(0.3780861 0.1144760 252.40003); --primary-foreground: oklch(1 0 0);
   --navy-deep: oklch(0.2813763 0.0807370 250.50979); --sky: oklch(0.7406614 0.1437044 234.98495); --blue: oklch(0.6370327 0.1538348 242.92936);
+  --whatsapp: oklch(0.52 0.15 150); --whatsapp-hover: oklch(0.45 0.14 150); --whatsapp-foreground: oklch(1 0 0);
   --secondary: oklch(0.9714150 0.0134080 240.95083); --muted-foreground: oklch(0.5212387 0.0344932 251.52514);
   --border: oklch(0.9020707 0.0174385 248.02124); --dark-line: oklch(1 0 0 / .15);
   --dark-muted: oklch(.88 .026 244); --photo-overlay: linear-gradient(100deg, oklch(.281 .083 252.5 / .98), oklch(.3775 .1165 252.7 / .88));
@@ -51,12 +52,12 @@ a { color: inherit; }
 .eyebrow-line { display: inline-block; width: 28px; height: 1px; background: currentColor; flex-shrink: 0; }
 .dark-section .eyebrow { color: var(--primary-foreground); }
 .hero .eyebrow { color: var(--sky); }
-.quote-button { min-height: 52px; height: auto; padding: 16px 24px; border-radius: 999px; border: 1px solid transparent; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 800; line-height: 1.4; white-space: normal; text-transform: uppercase; gap: 16px; transition: background .2s, border-color .2s; }
+.quote-button { min-height: 52px; height: auto; padding: 16px 24px; border-radius: 999px; border: 1px solid transparent; background: var(--whatsapp); color: var(--whatsapp-foreground); font-size: 12px; font-weight: 800; line-height: 1.4; white-space: normal; text-transform: uppercase; gap: 16px; transition: background .2s, border-color .2s; }
 .quote-button svg { width: 19px; height: 19px; transition: transform .2s; }
-.quote-button:hover { background: var(--navy-deep); }
+.quote-button:hover { background: var(--whatsapp-hover); }
 .quote-button:hover svg { transform: translate(4px,-2px); }
-.quote-button-sky { background: var(--sky); color: var(--navy-deep); }
-.quote-button-sky:hover { background: var(--primary-foreground); }
+.quote-button-sky { background: var(--whatsapp); color: var(--whatsapp-foreground); }
+.quote-button-sky:hover { background: var(--whatsapp-hover); }
 .site-header { position: fixed; z-index: 30; top: 0; width: 100%; height: 100px; transition: background .25s, height .25s; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--dark-line); }
 .site-logo { width: 130px; height: 72px; object-fit: contain; }
@@ -87,7 +88,7 @@ a { color: inherit; }
 .form-rule { width: 38px; height: 3px; display: block; background: var(--brand-gradient); margin-bottom: 18px; }
 .form-intro h2 { font-size: 20px; line-height: 1.4; text-transform: none; text-wrap: pretty; }
 .form-intro { margin-bottom: 24px; }
-.form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.form-fields { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
 .form-field { margin-bottom: 17px; min-width: 0; }
 .form-field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 8px; line-height: 1.5; color: var(--primary); }
 .form-field input,.form-field select { width: 100%; height: 52px; padding: 0 14px; border: 1px solid var(--border); background: var(--background); border-radius: 12px; color: var(--foreground); font-size: 12px; outline-offset: 2px; }
@@ -188,7 +189,7 @@ a { color: inherit; }
 .footer-bottom { border-top: 1px solid var(--dark-line); padding-top: 23px; font-size: 10px; line-height: 1.8; display: flex; justify-content: space-between; gap: 30px; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; padding: 0 0 24px; }
 .legal-pending { color: var(--dark-muted); font-size: 11px; font-style: italic; }
-.whatsapp-float { position: fixed; bottom: 26px; right: 26px; z-index: 35; display: grid; place-items: center; width: 53px; height: 53px; background: var(--background); color: var(--primary); border: 1px solid var(--border); border-radius: 50%; box-shadow: var(--form-shadow); }
+.whatsapp-float { position: fixed; bottom: 26px; right: 26px; z-index: 35; display: grid; place-items: center; width: 53px; height: 53px; background: var(--whatsapp); color: var(--whatsapp-foreground); border: 0; border-radius: 50%; box-shadow: var(--form-shadow); }
 .whatsapp-float svg { width: 29px; height: 29px; }
 .mobile-cta { display: none; }
 .mobile-solutions { display: none; }

@@ -367,7 +367,6 @@ function Index() {
           <LegalNote>{b6.lines[9]}</LegalNote>
         </Section>
         <Section className="dark-section price-section">
-          <img className="background-photo" src={images.renewal.src} alt="" loading="lazy" />
           {heading(6, "Antes de renovar")}
           <div className="editorial-grid">
             <div className="editorial-copy">
