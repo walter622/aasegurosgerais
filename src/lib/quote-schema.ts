@@ -14,7 +14,7 @@ export const quoteSchema = z.object({
   email: z.string().trim().email("Informe um e-mail válido.").max(254),
   company: z.string().trim().min(2, "Informe o nome da empresa.").max(200),
   lives: z.enum(livesOptions, { error: "Selecione a quantidade de vidas." }),
-  need: z.enum(needOptions, { error: "Selecione sua necessidade." }),
+  need: z.union([z.enum(needOptions), z.literal("")]).default(""),
   website: z.string().max(0).optional(),
 });
 export type QuoteInput = z.infer<typeof quoteSchema>;

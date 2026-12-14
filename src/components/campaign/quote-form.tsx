@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowUpRight, Check, LoaderCircle, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blocks, formCopy, livesOptions, needOptions } from "@/content/lp";
+import { blocks, formCopy, livesOptions } from "@/content/lp";
 import { maskWhatsapp, quoteSchema } from "@/lib/quote-schema";
 import { submitQuote } from "@/lib/quote.functions";
 
@@ -40,7 +40,7 @@ export function QuoteForm({ selectedNeed, requestVersion }: { selectedNeed: stri
   ] as const;
   return <div className="quote-form" id="cotacao"><div className="form-intro"><span className="form-rule" /><h2>{formCopy.heading}</h2></div><form noValidate onSubmit={onSubmit}>
     <div className="form-fields">{fields.map(field => <div className="form-field" key={field.key}><label htmlFor={field.key}>{field.label}</label><input id={field.key} name={field.key} type={field.type} autoComplete={field.autocomplete} placeholder={field.placeholder} value={values[field.key]} maxLength={field.key === "whatsapp" ? 15 : 200} onChange={e => setValues(v => ({ ...v, [field.key]: field.key === "whatsapp" ? maskWhatsapp(e.target.value) : e.target.value }))} aria-invalid={Boolean(errors[field.key])} aria-describedby={errors[field.key] ? `${field.key}-error` : undefined} />{errors[field.key] && <span id={`${field.key}-error`} className="field-error">{errors[field.key]}</span>}</div>)}</div>
-    {([{ key: "lives", label: "Quantas vidas deseja incluir no plano?", options: livesOptions }, { key: "need", label: "Qual é a sua necessidade?", options: needOptions }] as const).map(field => <div className="form-field" key={field.key}><label htmlFor={field.key}>{field.label}</label><select id={field.key} name={field.key} value={values[field.key]} onChange={e => setValues(v => ({ ...v, [field.key]: e.target.value }))} aria-invalid={Boolean(errors[field.key])} aria-describedby={errors[field.key] ? `${field.key}-error` : undefined}><option value="">Selecione uma opção</option>{field.options.map(option => <option key={option} value={option}>{option}</option>)}</select>{errors[field.key] && <span id={`${field.key}-error`} className="field-error">{errors[field.key]}</span>}</div>)}
+    <div className="form-field"><label htmlFor="lives">Quantas vidas deseja incluir no plano?</label><select id="lives" name="lives" value={values.lives} onChange={e => setValues(v => ({ ...v, lives: e.target.value }))} aria-invalid={Boolean(errors['lives'])} aria-describedby={errors['lives'] ? "lives-error" : undefined}><option value="">Selecione uma opção</option>{livesOptions.map(option => <option key={option} value={option}>{option}</option>)}</select>{errors['lives'] && <span id="lives-error" className="field-error">{errors['lives']}</span>}</div>
     <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} value={values.website} onChange={e => setValues(v => ({ ...v, website: e.target.value }))} /></div>
     {mutation.isError && <p role="alert" className="field-error">Não foi possível enviar. Tente novamente.</p>}
     <Button variant="quote" type="submit" className="form-submit" disabled={mutation.isPending}>{mutation.isPending ? <><LoaderCircle className="animate-spin" />Enviando...</> : <>{blocks[0].cta}<ArrowUpRight /></>}</Button>
