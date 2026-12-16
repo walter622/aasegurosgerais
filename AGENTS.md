@@ -34,3 +34,4 @@ use the editor.
 - Use a shared validated schema for quotation input and an isolated POST server function for storage; quotation submissions are private and have no visitor read policies.
 - Define the campaign's visual roles and responsive component styles in `src/styles.css`; shared Button variants implement all quotation CTAs.
 - Keep the main video in its own section after the quotation hero and FAQ as the final content section immediately before the footer, so client review follows a clear reading order.
+- Navigate to `/obrigado` only after a quotation insert succeeds; keep the WhatsApp CTA on that route rather than floating on the campaign, so failed submissions never appear confirmed.

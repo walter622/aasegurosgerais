@@ -1,4 +1,5 @@
 # AA campaign page
+- [x] Add a dedicated thank-you page after successful quotation submission and move the floating WhatsApp CTA there.
 - [x] Reorganize editorial spacing, separate the main video and place FAQ directly before footer.
 - [x] Add distinct stock photographs for each photo-bearing section and verify desktop/mobile.
 - [ ] Insert the main video (awaiting user upload or link).

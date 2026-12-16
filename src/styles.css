@@ -192,6 +192,14 @@ a { color: inherit; }
 .whatsapp-float { position: fixed; bottom: 26px; right: 26px; z-index: 35; display: grid; place-items: center; width: 53px; height: 53px; background: var(--whatsapp); color: var(--whatsapp-foreground); border: 0; border-radius: 50%; box-shadow: var(--form-shadow); }
 .whatsapp-float svg { width: 29px; height: 29px; }
 .mobile-cta { display: none; }
+.thank-you-page { min-height: 100svh; display: grid; place-items: center; padding: 48px 20px; background: var(--secondary); border-top: 6px solid var(--primary); }
+.thank-you-card { width: min(100%, 640px); padding: clamp(28px, 6vw, 64px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; border: 1px solid var(--border); border-radius: 24px; background: var(--background); box-shadow: var(--form-shadow); }
+.thank-you-card .site-logo { width: 160px; height: 90px; }
+.thank-you-check { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--secondary); color: var(--primary); }
+.thank-you-card h1 { color: var(--primary); font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.15; }
+.thank-you-card p { color: var(--muted-foreground); max-width: 36ch; }
+.thank-you-card .quote-button { max-width: 100%; }
+.thank-you-back { font-size: 12px; color: var(--primary); text-underline-offset: 4px; }
 .mobile-solutions { display: none; }
 .video-section { padding: 64px 0 76px; border-bottom: 1px solid var(--border); }
 .video-layout { display: grid; grid-template-columns: .65fr 1.35fr; gap: 64px; align-items: center; }

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowUpRight, Check, LoaderCircle, LockKeyhole } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowUpRight, LoaderCircle, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blocks, formCopy, livesOptions } from "@/content/lp";
 import { maskWhatsapp, quoteSchema } from "@/lib/quote-schema";
@@ -11,6 +12,7 @@ export function QuoteForm({ selectedNeed, requestVersion }: { selectedNeed: stri
   const [values, setValues] = useState({ full_name: "", whatsapp: "", email: "", company: "", lives: "", need: "", website: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const send = useServerFn(submitQuote);
+  const navigate = useNavigate();
   const mutation = useMutation({ mutationFn: send });
   useEffect(() => { if (selectedNeed) setValues(v => ({ ...v, need: selectedNeed })); }, [selectedNeed, requestVersion]);
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -29,9 +31,9 @@ export function QuoteForm({ selectedNeed, requestVersion }: { selectedNeed: stri
       const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, unknown>> };
       analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
       analyticsWindow.dataLayer.push({ event: "generate_lead", lead_id: result.id });
+      await navigate({ to: "/obrigado" });
     } catch { /* Error is displayed inline; never report success without a stored row. */ }
   }
-  if (mutation.isSuccess) return <div id="cotacao" className="quote-form success-state" role="status"><Check className="success-check" size={42} /><h2>{formCopy.success}</h2><Button variant="quote" asChild><a href="https://wa.me/5511995131885" target="_blank" rel="noreferrer">{formCopy.whatsapp}<ArrowUpRight /></a></Button></div>;
   const fields = [
     { key: "full_name", label: "Nome completo", placeholder: "Digite seu nome", type: "text", autocomplete: "name" },
     { key: "whatsapp", label: "WhatsApp", placeholder: "Digite seu WhatsApp", type: "tel", autocomplete: "tel" },
